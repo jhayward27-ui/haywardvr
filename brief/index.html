@@ -42,21 +42,24 @@
     }
 
     .frame {
+      position: relative;
       width: 100vw;
       height: 100vh;
       height: 100dvh;
-      display: grid;
-      place-items: center;
       overflow: hidden;
     }
 
     .sheet {
+      position: absolute;
+      left: 50%;
+      top: 50%;
       width: 1040px;
       height: 640px;
       display: grid;
       grid-template-rows: auto auto auto 1fr auto;
       gap: 16px;
       padding: 8px 4px;
+      transform: translate(-50%, -50%);
       transform-origin: center center;
     }
 
@@ -276,7 +279,7 @@
       var sheet = document.querySelector(".sheet");
       function fit() {
         var scale = Math.min(window.innerWidth / 1088, window.innerHeight / 688);
-        sheet.style.transform = "scale(" + scale + ")";
+        sheet.style.transform = "translate(-50%, -50%) scale(" + scale + ")";
       }
       fit();
       window.addEventListener("resize", fit);
