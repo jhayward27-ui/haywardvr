@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A short note on the voice trivia game I've been building for Hayward Hardware.">
+  <title>Hayward Hardware — what I've been working on</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4efe4'/%3E%3Cpath d='M8 22 V10 h4 l4 8 4-8 h4 v12 h-3.2 V14.5 L16.6 22 h-1.2 L11.2 14.5 V22z' fill='%231e4d3a'/%3E%3C/svg%3E">
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #b7c3b4;
+    }
+
+    body {
+      color: #2c2824;
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      background-color: #c5b49a;
+      background-image:
+        radial-gradient(70% 55% at 8% 0%, rgba(255, 247, 230, 0.85), transparent 60%),
+        linear-gradient(168deg, #9aafb0 0%, #c9bea6 46%, #d8c4a4 100%);
+    }
+
+    a { color: #1d4b86; }
+    a:focus-visible { outline: 2px solid #1d4b86; outline-offset: 3px; }
+
+    .frame {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .sheet {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 980px;
+      height: 620px;
+      padding: 36px 44px 28px;
+      background: #fbf6ec;
+      color: #2c2824;
+      border: 1px solid rgba(60, 42, 24, 0.18);
+      box-shadow: 8px 10px 0 rgba(62, 48, 32, 0.16);
+      transform: translate(-50%, -50%);
+      transform-origin: center center;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 16px;
+    }
+
+    .kicker {
+      margin: 0;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      color: #6a5344;
+    }
+
+    h1 {
+      margin: 4px 0 0;
+      font-size: 42px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    h1 span {
+      background-image: linear-gradient(#f3d27a, #f3d27a);
+      background-repeat: no-repeat;
+      background-size: 100% 0.38em;
+      background-position: 0 88%;
+    }
+
+    .lede {
+      margin: 0;
+      max-width: 62ch;
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      min-height: 0;
+      padding-top: 6px;
+      border-top: 1px solid rgba(60, 42, 24, 0.16);
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+      color: #1e4d3a;
+    }
+
+    p { margin: 0 0 10px; font-size: 17px; line-height: 1.42; }
+    p:last-child { margin-bottom: 0; }
+
+    .scores {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .scores li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 7px 0;
+      border-bottom: 1px dashed rgba(60, 42, 24, 0.22);
+      font-size: 17px;
+    }
+
+    .scores b { font-weight: 600; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-size: 14px;
+      color: #5c5148;
+    }
+
+    footer a { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <main class="sheet">
+      <header>
+        <p class="kicker">Hayward Hardware</p>
+        <h1>What I’ve been <span>working on</span></h1>
+      </header>
+
+      <p class="lede">I made a trivia game you play by talking. Chrome reads the question out loud, you say the answer into the mic, and the score stays on that computer. If the mic is blocked, you can just type it. You open one page in Chrome. That’s the whole thing.</p>
+
+      <div class="split">
+        <section>
+          <h2>How a round goes</h2>
+          <p>You put in your name, pick a category, and pick easy, medium, or hard. Sports, History, Science, and Geography each have 12 questions. A round is 8 of them, mostly from the level you picked.</p>
+          <p>A clock runs while you answer. You can see the words the computer thought it heard. At the end it shows how many you got right, and it keeps your top 10 on that browser.</p>
+        </section>
+        <section>
+          <h2>Points and time</h2>
+          <ul class="scores">
+            <li><b>Easy</b><span>100 points, 30 seconds</span></li>
+            <li><b>Medium</b><span>200 points, 20 seconds</span></li>
+            <li><b>Hard</b><span>300 points, 15 seconds</span></li>
+          </ul>
+          <p style="margin-top: 14px;">48 questions in all. Harder ones are worth more, and you get less time.</p>
+        </section>
+      </div>
+
+      <footer>
+        <span>Microphone and speakers. The computer reads the question and listens for the answer, both in the browser.</span>
+        <span><a href="https://voice-trivia.apps.grok.bot">Play it</a> · <a href="https://github.com/jhayward27-ui/haywardhardware">The code</a></span>
+      </footer>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var sheet = document.querySelector(".sheet");
+      function fit() {
+        var scale = Math.min(window.innerWidth / 1028, window.innerHeight / 668);
+        sheet.style.transform = "translate(-50%, -50%) scale(" + scale + ")";
+      }
+      fit();
+      window.addEventListener("resize", fit);
+    }());
+  </script>
+</body>
+</html>
